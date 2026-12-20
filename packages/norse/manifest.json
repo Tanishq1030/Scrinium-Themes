@@ -1,0 +1,37 @@
+
+{
+  "$schema": "../../schema/theme-manifest.schema.json",
+  "manifestVersion": 1,
+  "id": "org.animuslab.scrinium.norse",
+  "name": "Norse — Yggdrasil",
+  "description": "A restrained Norse-inspired theme family built around the World Tree and the structure of the workspace.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "AnimusLab",
+      "url": "https://www.animuslab.dev"
+    }
+  ],
+  "compatibility": {
+    "themeApi": "^1.0.0",
+    "rendererApi": "^1.0.0",
+    "scrinium": "Scrinium IDE"
+  },
+  "defaultVariant": "colored",
+  "variants": {
+    "colored": {
+      "label": "Yggdrasil — Colored",
+      "tokens": "themes/colored/tokens.json"
+    },
+    "monochrome": {
+      "label": "Yggdrasil — Monochrome",
+      "tokens": "themes/monochrome/tokens.json"
+    }
+  },
+  "renderer": {
+    "surface": "explorer",
+    "id": "explorer.yggdrasil",
+    "apiVersion": "1.0.0"
+  }
+}

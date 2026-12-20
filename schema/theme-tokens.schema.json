@@ -1,0 +1,260 @@
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Tanishq1030/Scrinium-Themes/main/schema/theme-tokens.schema.json",
+  "title": "Scrinium Theme Tokens",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "variant",
+    "colorScheme",
+    "colors",
+    "typography",
+    "radius"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "format": "uri"
+    },
+    "variant": {
+      "enum": ["colored", "monochrome"]
+    },
+    "colorScheme": {
+      "enum": ["dark", "light"]
+    },
+    "colors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "surface",
+        "text",
+        "border",
+        "accent",
+        "focus",
+        "status",
+        "tree"
+      ],
+      "properties": {
+        "surface": {
+          "$ref": "#/$defs/surface"
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        },
+        "border": {
+          "$ref": "#/$defs/border"
+        },
+        "accent": {
+          "$ref": "#/$defs/accent"
+        },
+        "focus": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["ring"],
+          "properties": {
+            "ring": {
+              "$ref": "#/$defs/color"
+            }
+          }
+        },
+        "status": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ready",
+            "approval",
+            "warning",
+            "blocked",
+            "info"
+          ],
+          "properties": {
+            "ready": {
+              "$ref": "#/$defs/color"
+            },
+            "approval": {
+              "$ref": "#/$defs/color"
+            },
+            "warning": {
+              "$ref": "#/$defs/color"
+            },
+            "blocked": {
+              "$ref": "#/$defs/color"
+            },
+            "info": {
+              "$ref": "#/$defs/color"
+            }
+          }
+        },
+        "tree": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "trunk",
+            "branch",
+            "leaf",
+            "directory",
+            "file",
+            "selected",
+            "dirty"
+          ],
+          "properties": {
+            "trunk": {
+              "$ref": "#/$defs/color"
+            },
+            "branch": {
+              "$ref": "#/$defs/color"
+            },
+            "leaf": {
+              "$ref": "#/$defs/color"
+            },
+            "directory": {
+              "$ref": "#/$defs/color"
+            },
+            "file": {
+              "$ref": "#/$defs/color"
+            },
+            "selected": {
+              "$ref": "#/$defs/color"
+            },
+            "dirty": {
+              "$ref": "#/$defs/color"
+            }
+          }
+        }
+      }
+    },
+    "typography": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ui", "editor", "display"],
+      "properties": {
+        "ui": {
+          "type": "string",
+          "minLength": 1
+        },
+        "editor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "display": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "radius": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["small", "medium", "large"],
+      "properties": {
+        "small": {
+          "type": "string",
+          "pattern": "^\\d+(?:\\.\\d+)?(?:px|rem|em)$"
+        },
+        "medium": {
+          "type": "string",
+          "pattern": "^\\d+(?:\\.\\d+)?(?:px|rem|em)$"
+        },
+        "large": {
+          "type": "string",
+          "pattern": "^\\d+(?:\\.\\d+)?(?:px|rem|em)$"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "color": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "surface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canvas",
+        "panel",
+        "panelRaised",
+        "editor",
+        "overlay"
+      ],
+      "properties": {
+        "canvas": {
+          "$ref": "#/$defs/color"
+        },
+        "panel": {
+          "$ref": "#/$defs/color"
+        },
+        "panelRaised": {
+          "$ref": "#/$defs/color"
+        },
+        "editor": {
+          "$ref": "#/$defs/color"
+        },
+        "overlay": {
+          "$ref": "#/$defs/color"
+        }
+      }
+    },
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary",
+        "secondary",
+        "muted",
+        "inverse"
+      ],
+      "properties": {
+        "primary": {
+          "$ref": "#/$defs/color"
+        },
+        "secondary": {
+          "$ref": "#/$defs/color"
+        },
+        "muted": {
+          "$ref": "#/$defs/color"
+        },
+        "inverse": {
+          "$ref": "#/$defs/color"
+        }
+      }
+    },
+    "border": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "subtle",
+        "default",
+        "strong"
+      ],
+      "properties": {
+        "subtle": {
+          "$ref": "#/$defs/color"
+        },
+        "default": {
+          "$ref": "#/$defs/color"
+        },
+        "strong": {
+          "$ref": "#/$defs/color"
+        }
+      }
+    },
+    "accent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary",
+        "secondary"
+      ],
+      "properties": {
+        "primary": {
+          "$ref": "#/$defs/color"
+        },
+        "secondary": {
+          "$ref": "#/$defs/color"
+        }
+      }
+    }
+  }
+}
