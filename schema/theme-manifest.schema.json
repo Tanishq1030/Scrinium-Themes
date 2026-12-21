@@ -18,7 +18,7 @@
   "properties": {
     "$schema": {
       "type": "string",
-      "format": "uri"
+      "format": "uri-reference"
     },
     "manifestVersion": {
       "const": 1
@@ -99,25 +99,7 @@
       }
     },
     "renderer": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "surface",
-        "id",
-        "apiVersion"
-      ],
-      "properties": {
-        "surface": {
-          "enum": ["explorer"]
-        },
-        "id": {
-          "type": "string",
-          "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
-        },
-        "apiVersion": {
-          "$ref": "#/$defs/semver"
-        }
-      }
+      "$ref": "#/$defs/rendererRequest"
     },
     "assets": {
       "type": "array",
@@ -127,6 +109,20 @@
       "uniqueItems": true
     }
   },
+  "allOf": [
+    {
+      "if": {
+        "required": ["renderer"]
+      },
+      "then": {
+        "properties": {
+          "compatibility": {
+            "required": ["rendererApi"]
+          }
+        }
+      }
+    }
+  ],
   "$defs": {
     "semver": {
       "type": "string",
@@ -143,10 +139,41 @@
       "minLength": 1,
       "pattern": "^(?!/)(?![A-Za-z]:)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._/-]+$"
     },
+    "rendererRequest": {
+      "type": "object",
+      "description": "Requests a renderer capability implemented and allowlisted by Scrinium Core. This declaration does not provide renderer code.",
+      "additionalProperties": false,
+      "required": [
+        "surface",
+        "id",
+        "apiVersion"
+      ],
+      "properties": {
+        "surface": {
+          "type": "string",
+          "enum": [
+            "explorer"
+          ],
+          "description": "Scrinium surface for which the renderer is requested."
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$",
+          "description": "Stable host-registered renderer identifier, such as explorer.yggdrasil."
+        },
+        "apiVersion": {
+          "$ref": "#/$defs/semver",
+          "description": "Renderer contract version required by the theme package."
+        }
+      }
+    },
     "variant": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["label", "tokens"],
+      "required": [
+        "label",
+        "tokens"
+      ],
       "properties": {
         "label": {
           "type": "string",
